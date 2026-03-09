@@ -1,0 +1,254 @@
+:root {
+    /* Light Mode - Soft & Clean */
+    --bg: #93b1c6;
+    --text: #2d3436;
+    --card-bg: #efb8b8;
+    --column1: #e3f2fd; /* Soft Blue */
+    --column2: #d2e7d4; /* Soft Green */
+    --column3: #fff9db; /* Soft Yellow */
+    --accent: #568393;
+    --star-color: #fdcb6e;
+}
+
+body.dark {
+    /* Dark Mode - Relaxing "Midnight" Palette */
+    --bg: #3e4250;       /* Deep Slate (Better than pure black) */
+    --text: #dcdde1;     /* Off-white (Reduces glare) */
+    --card-bg: #7388d0;  /* Slightly lighter for depth */
+    
+    /* Muted, Low-Saturation Column Colors */
+    --column1: #243447;  /* Muted Night Blue */
+    --column2: #5c9f89;  /* Deep Forest Green */
+    --column3: #435288;  /* Warm Bronze/Amber */
+    
+    --accent: #fab1a0;   /* Soft Coral for delete buttons */
+    --star-color: #f8e6aa; /* Pale gold sparkle */
+}
+
+/* Apply transition to everything for a smooth "eye-friendly" switch */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ========================= */
+/* GLOBAL STYLES */
+/* ========================= */
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* ========================= */
+/* MOTIVATION QUOTE */
+/* ========================= */
+
+.motivation {
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 25px;
+    cursor: pointer;
+    opacity: 0.8;
+    min-height: 1.5em;
+}
+
+.motivation:hover {
+    opacity: 1;
+}
+
+.fade-in {
+    animation: fadeIn 10s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================= */
+/* KANBAN BOARD */
+/* ========================= */
+
+.board {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.list {
+    width: 280px;
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--column1);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, background 0.3s colors;
+}
+
+/* Column specific colors using CSS variables */
+.list:nth-child(2) { background: var(--column2); }
+.list:nth-child(3) { background: var(--column3); }
+
+.list.over {
+    transform: scale(1.02);
+    outline: 2px dashed var(--accent);
+}
+
+.list h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.cards {
+    min-height: 50px; /* Ensures list is droppable even when empty */
+}
+
+.card {
+    position: relative;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    cursor: grab;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    word-wrap: break-word;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.delete-btn {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--accent);
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* ========================= */
+/* INPUTS & BUTTONS */
+/* ========================= */
+
+.add-btn {
+    background: rgba(0,0,0,0.03);
+    border: 1px dashed rgba(0,0,0,0.1);
+    cursor: pointer;
+    padding: 10px;
+    width: 100%;
+    text-align: left;
+    border-radius: 8px;
+    color: var(--text);
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+body.dark .add-btn {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+}
+
+.add-btn:hover {
+    background: rgba(0,0,0,0.08);
+}
+
+.card-input, .quote-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+#toggleTheme {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* ========================= */
+/* CURSOR BLING EFFECT */
+/* ========================= */
+
+.star {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--star-color);
+    pointer-events: none;
+    z-index: 9999;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: fadeOut 0.8s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    0% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(0.2) translateY(20px) rotate(180deg); opacity: 0; }
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 900px) {
+    .board {
+        flex-direction: column;
+        align-items: center;
+    }
+    .list {
+        width: 90%;
+        max-width: 400px;
+    }
+}
+
+
+/* 1. Make the list the reference point for the image */
+.list {
+    position: relative; /* Crucial for absolute positioning of the mascot */
+    overflow: hidden;   /* Keeps the image from sticking out of the rounded corners */
+}
